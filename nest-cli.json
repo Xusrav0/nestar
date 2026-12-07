@@ -10,9 +10,9 @@
 	"monorepo": true,
 	"root": "apps/nestar-api",
 	"projects": {
-		"nestar": {
+		"nestar-api": {
 			"type": "application",
-			"root": "apps/nesnestar-apitar",
+			"root": "apps/nestar-api",
 			"entryFile": "main",
 			"sourceRoot": "apps/nestar-api/src",
 			"compilerOptions": {
