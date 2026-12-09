@@ -4,6 +4,9 @@ import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enu
 
 @ObjectType()
 export class Member {
+	toObject() {
+		throw new Error('Method not implemented.');
+	}
 	@Field(() => String)
 	_id: ObjectId;
 
@@ -73,8 +76,11 @@ export class Member {
 	deletedAt?: Date;
 
 	@Field(() => Date)
-	createdA: Date;
+	createdAt: Date;
 
 	@Field(() => Date)
 	updatedAt: Date;
+
+	@Field(() => String, { nullable: true })
+	accessToken?: string;
 }
