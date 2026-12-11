@@ -9,6 +9,7 @@ import { ObjectId } from 'bson';
 import { MemberType } from '../../libs/enums/member.enum.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
+import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 
 @Resolver()
 export class MemberResolver {
@@ -27,13 +28,6 @@ export class MemberResolver {
 	}
 
 	@UseGuards(AuthGuard)
-	@Mutation(() => String)
-	public async updateMember(@AuthMember('_id') memberId: ObjectId): Promise<string> {
-		console.log('Mutatuion: updateMember');
-		return this.memberService.updateMember();
-	}
-
-	@UseGuards(AuthGuard)
 	@Query(() => String)
 	public async checkAuth(@AuthMember('memberNick') memberNick: string): Promise<string> {
 		console.log('Mutatuion: checkAuth');
@@ -48,6 +42,18 @@ export class MemberResolver {
 		console.log('Mutatuion: checkAuthRoles');
 
 		return `Hi ${authMember.memberNick}, you are ${authMember.memberType} (memberId: ${authMember._id})`;
+	}
+
+	@UseGuards(AuthGuard)
+	@Mutation(() => Member)
+	public async updateMember(
+		@Args('input') input: MemberUpdate,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
+		console.log('Mutatuion: updateMember');
+		// @ts-ignore
+		delete input._id; // @ts-ignore
+		return this.memberService.updateMember(memberId, input);
 	}
 
 	@Query(() => String)
