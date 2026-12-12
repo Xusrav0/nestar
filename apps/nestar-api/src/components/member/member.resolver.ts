@@ -12,7 +12,8 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { MemberUpdate } from '../../libs/dto/member/member.update.js';
 import { getSerialForImage, shapeIntoMongoObjectId, validMimeTypes } from '../../libs/config.js';
 import { WithoutGuard } from '../auth/guards/without.guard.js'; //@ts-ignore
-import { GraphQLUpload, FileUpload } from 'graphql-upload';
+import { GraphQLUpload } from 'graphql-upload';
+import type { FileUpload } from 'graphql-upload/GraphQLUpload.mjs';
 import { createWriteStream } from 'fs';
 import { Message } from '../../libs/enums/common.enum.js';
 
@@ -96,7 +97,7 @@ export class MemberResolver {
 		return await this.memberService.updateMemberByAdmin(input);
 	}
 
-	/** UPLOADED **/
+	/** UPLOADER **/
 
 	@UseGuards(AuthGuard)
 	@Mutation((returns) => String)
