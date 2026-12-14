@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import PropertySchema from '../../schemas/Property.model.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { ViewModule } from '../view/view.module.js';
+import { MemberModule } from '../member/member.module.js';
 
 @Module({
 	imports: [
@@ -16,6 +17,7 @@ import { ViewModule } from '../view/view.module.js';
 		]),
 		AuthModule,
 		ViewModule,
+		MemberModule,
 	],
 	providers: [PropertyResolver, PropertyService],
 })
