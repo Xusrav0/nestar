@@ -63,8 +63,18 @@ export class BoardArticleResolver {
 		return await this.boardArticleService.getBoardArticles(memberId, input);
 	}
 
-	/** ADMIN **/
+	@UseGuards(AuthGuard)
+	@Mutation(() => BoardArticle)
+	public async likeTargetBoardArticle(
+		@Args('articleId') input: string,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<BoardArticle> {
+		console.log('Mutatuion: likeTargetBoardArticle');
+		const likeRefId = shapeIntoMongoObjectId(input); // @ts-ignore
+		return await this.boardArticleService.likeTargetBoardArticle(memberId, likeRefId);
+	}
 
+	/** ADMIN **/
 	@Roles(MemberType.ADMIN)
 	@UseGuards(RolesGuard)
 	@Query((returns) => BoardArticles)
