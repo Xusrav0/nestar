@@ -77,6 +77,17 @@ export class MemberResolver {
 		return await this.memberService.getAgents(memberId, input);
 	}
 
+	@UseGuards(AuthGuard)
+	@Mutation(() => Member)
+	public async likeTargetMember(
+		@Args('memberId') input: string,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
+		console.log('Mutatuion: likeTargetMember');
+		const likeRefId = shapeIntoMongoObjectId(input); // @ts-ignore
+		return await this.memberService.likeTargetMember(memberId, likeRefId);
+	}
+
 	/** ADMIN **/
 
 	// Authorization: Admin
@@ -137,7 +148,7 @@ export class MemberResolver {
 		console.log('Mutation: imagesUploader');
 
 		const uploadedImages: string[] = [];
-		const promisedList = files.map(async (img: Promise<FileUpload>, index: number): Promise<Promise<void>> => {
+		const promisedList = files.map(async (img: Promise<FileUpload>, index: number): Promise<void> => {
 			try {
 				const { filename, mimetype, encoding, createReadStream } = await img;
 

@@ -12,7 +12,7 @@ import { LikeService } from './like.service.js';
 			},
 		]),
 	],
-	providers: [],
+	providers: [LikeService],
 	exports: [LikeService],
 })
 export class LikeModule {}
