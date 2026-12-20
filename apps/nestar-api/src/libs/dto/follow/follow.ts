@@ -2,18 +2,7 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import type { ObjectId } from 'mongoose';
 import { Member, TotalCounter } from '../member/member.js';
 import { MeLiked } from '../like/like.js';
-
-@ObjectType()
-export class MeFollowed {
-	@Field(() => String)
-	followingId: ObjectId;
-
-	@Field(() => String)
-	followerId: ObjectId;
-
-	@Field(() => Boolean)
-	myFollowing: boolean;
-}
+import { MeFollowed } from './me-followed.js';
 
 @ObjectType()
 export class Follower {

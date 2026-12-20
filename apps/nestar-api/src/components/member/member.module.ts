@@ -6,15 +6,13 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module.js';
 import { ViewModule } from '../view/view.module.js';
 import { LikeModule } from '../like/like.module.js';
+import { FollowModule } from '../follow/follow.module.js';
+import FollowSchema from '../../schemas/Follow.model.js';
 
 @Module({
 	imports: [
-		MongooseModule.forFeature([
-			{
-				name: 'Member',
-				schema: MemberSchema,
-			},
-		]),
+		MongooseModule.forFeature([{ name: 'Member', schema: MemberSchema }]),
+		MongooseModule.forFeature([{ name: 'Follow', schema: FollowSchema }]),
 		AuthModule,
 		ViewModule,
 		LikeModule,
