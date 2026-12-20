@@ -97,8 +97,10 @@ export class MemberService {
 				targetMember.memberViews++;
 			}
 
-			// increase memberView
 			// meLiked
+			const LikeInput = { memberId: memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER }; //@ts-ignore
+			targetMember.meLiked = await this.likeService.checkLikeExistence(LikeInput);
+
 			// meFollowed
 		}
 

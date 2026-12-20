@@ -79,6 +79,8 @@ export class BoardArticleService {
 			}
 
 			// meLiked
+			const LikeInput = { memberId: memberId, likeRefId: articleId, likeGroup: LikeGroup.ARTICLE }; //@ts-ignore
+			targetBoardArticle.meLiked = await this.likeService.checkLikeExistence(LikeInput);
 		}
 		// @ts-ignore
 		targetBoardArticle.memberData = await this.memberService.getMember(null, targetBoardArticle.memberId);

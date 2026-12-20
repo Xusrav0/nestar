@@ -64,6 +64,8 @@ export class PropertyService {
 				targetProperty.propertyViews++;
 			}
 			// meLiked
+			const LikeInput = { memberId: memberId, likeRefId: propertyId, likeGroup: LikeGroup.PROPERTY }; //@ts-ignore
+			targetProperty.meLiked = await this.likeService.checkLikeExistence(LikeInput);
 		}
 		// @ts-ignore
 		targetProperty.memberData = await this.memberService.getMember(null, targetProperty.memberId);
