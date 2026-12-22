@@ -7,7 +7,7 @@ import { MemberService } from '../member/member.service.js';
 import { Direction, Message } from '../../libs/enums/common.enum.js';
 import { FollowInquiry } from '../../libs/dto/follow/follow.input.js';
 import { T } from '../../libs/types/common.js';
-import { lookupFollowerData, lookupFollowingData } from '../../libs/config.js';
+import { lookupAuthMemberLiked, lookupFollowerData, lookupFollowingData } from '../../libs/config.js';
 
 @Injectable()
 export class FollowService {
@@ -107,7 +107,7 @@ export class FollowService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							// meLiked
+							lookupAuthMemberLiked(memberId, '$followingId'),
 							// meFollowed
 							lookupFollowingData,
 							{ $unwind: '$followingData' },
@@ -144,7 +144,7 @@ export class FollowService {
 						list: [
 							{ $skip: (page - 1) * limit },
 							{ $limit: limit },
-							// meLiked
+							lookupAuthMemberLiked(memberId, '$followerId'),
 							// meFollowed
 							lookupFollowerData,
 							{ $unwind: '$followerData' },

@@ -16,6 +16,7 @@ import { LikeInput } from '../../libs/dto/like/like.input.js';
 import { LikeService } from '../like/like.service.js';
 import { Follower, Following } from '../../libs/dto/follow/follow.js';
 import { MeFollowed } from '../../libs/dto/follow/me-followed.js';
+import { lookupAuthMemberLiked } from '../../libs/config.js';
 
 @Injectable()
 export class MemberService {
@@ -131,7 +132,11 @@ export class MemberService {
 			{ $sort: sort },
 			{
 				$facet: {
-					list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }],
+					list: [
+						{ $skip: (input.page - 1) * input.limit },
+						{ $limit: input.limit }, //
+						lookupAuthMemberLiked(memberId),
+					],
 					metaCounter: [{ $count: 'total' }],
 				},
 			},
